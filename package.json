@@ -1,0 +1,97 @@
+{
+  "name": "electerm-widget-dynamic-time-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gradually adjust terminal brightness and warmth over a 24-hour cycle using the local clock.",
+  "author": "Electerm",
+  "homepage": "https://github.com/electerm/electerm-widget-dynamic-time-theme",
+  "tags": [
+    "terminal",
+    "theme",
+    "dynamic",
+    "time",
+    "schedule",
+    "dark"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "electerm": {
+    "id": "dynamic-time-theme",
+    "name": "Dynamic Time Theme",
+    "description": "Gradually adjust terminal brightness and warmth over a 24-hour cycle using the local clock.",
+    "version": "1.0.0",
+    "type": "instance",
+    "singleInstance": true,
+    "autoRun": true,
+    "persist": true,
+    "configs": [
+      {
+        "name": "peakHour",
+        "label": "Brightest hour",
+        "type": "number",
+        "description": "The palette is coolest and brightest at this hour and warmest 12 hours later. Enter a local hour from 0 to 23.",
+        "required": true,
+        "default": 13
+      },
+      {
+        "name": "intensity",
+        "label": "Variation",
+        "type": "select",
+        "description": "Use the full range or stay closer to the midpoint throughout the day.",
+        "required": true,
+        "default": "full",
+        "choices": [
+          {
+            "label": "Full",
+            "value": "full"
+          },
+          {
+            "label": "Subtle",
+            "value": "subtle"
+          }
+        ]
+      },
+      {
+        "name": "autoRun",
+        "label": "Start with Electerm",
+        "type": "boolean",
+        "description": "Apply these settings whenever Electerm starts.",
+        "default": true
+      }
+    ],
+    "assets": {
+      "js": [
+        "theme.js"
+      ],
+      "settings": [
+        "peakHour",
+        "intensity"
+      ]
+    },
+    "i18n": {
+      "zh_cn": {
+        "name": "动态时间主题",
+        "description": "根据当地时间动态调整终端主题，在 24 小时内逐渐改变明暗和色调。",
+        "configs": {
+          "peakHour": {
+            "label": "最亮时刻",
+            "description": "此时配色最亮、色调最冷，12 小时后色调最暖。请填写当地时间的整点数（0 至 23）。"
+          },
+          "intensity": {
+            "label": "变化幅度",
+            "description": "选择完整的明暗范围，或减小全天的配色变化。",
+            "choices": {
+              "full": "标准",
+              "subtle": "轻微"
+            }
+          },
+          "autoRun": {
+            "label": "随 Electerm 启动",
+            "description": "每次启动 Electerm 时自动应用这些设置。"
+          }
+        }
+      }
+    }
+  }
+}
